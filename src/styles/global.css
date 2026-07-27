@@ -1,0 +1,67 @@
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #0e7c7b;
+  outline-offset: 1px;
+}
+button:focus-visible {
+  outline: 2px solid #1d3557;
+  outline-offset: 2px;
+}
+
+.rx-scrollWrapper {
+  scrollbar-width: thin;
+  scrollbar-color: #b7c4c2 #f1f5f4;
+}
+.rx-scrollWrapper::-webkit-scrollbar {
+  width: 10px;
+}
+.rx-scrollWrapper::-webkit-scrollbar-track {
+  background: #f1f5f4;
+  border-radius: 8px;
+}
+.rx-scrollWrapper::-webkit-scrollbar-thumb {
+  background: #c3d0ce;
+  border-radius: 8px;
+}
+
+/* The AI-reading table always stays horizontal (Medicine | Dosage |
+   Frequency | Duration side by side) — on narrow screens it scrolls
+   sideways instead of stacking into rows. */
+.rx-medsTableWrap {
+  overflow-x: auto;
+}
+.rx-medsRow {
+  min-width: 560px;
+}
+
+/* ---------------- Tablet / touch responsiveness ---------------- */
+@media (max-width: 900px) {
+  .rx-card {
+    max-width: 100%;
+    border-radius: 0;
+  }
+  .rx-patientGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rx-scrollWrapper {
+    height: 58vh !important;
+  }
+}
+@media (max-width: 560px) {
+  .rx-patientGrid {
+    grid-template-columns: 1fr;
+  }
+  .rx-scrollWrapper {
+    height: 50vh !important;
+  }
+}
+@media (min-width: 901px) and (orientation: landscape) {
+  .rx-scrollWrapper {
+    height: 62vh !important;
+  }
+}
